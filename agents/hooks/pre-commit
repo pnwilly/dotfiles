@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# pre-commit — run the repository's own pre-commit hook, such as one installed
+# by the pre-commit framework. core.hooksPath would otherwise skip it.
+set -euo pipefail
+
+HOOK_DIR=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=lib/no-ai-attribution.sh
+source "$HOOK_DIR/lib/no-ai-attribution.sh"
+
+run_repo_hook pre-commit "$@"

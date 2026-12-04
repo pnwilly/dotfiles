@@ -16,7 +16,7 @@ jobs:
 
       - name: Shell syntax and lint
         run: |
-          scripts=(install.sh bin/new-worktree agents/hooks/commit-msg agents/hooks/prepare-commit-msg agents/hooks/lib/no-ai-attribution.sh agents/claude/hooks/lint-on-edit)
+          scripts=(install.sh bin/new-worktree agents/hooks/pre-commit agents/hooks/commit-msg agents/hooks/prepare-commit-msg agents/hooks/lib/no-ai-attribution.sh agents/claude/hooks/lint-on-edit)
           for script in "${scripts[@]}"; do bash -n "$script"; done
           shellcheck -x -P SCRIPTDIR "${scripts[@]}"
 
