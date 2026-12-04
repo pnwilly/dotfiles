@@ -33,7 +33,8 @@ run_repo_hook() {
 	local name=$1
 	shift
 	local git_dir repo_hook self other
-	git_dir=$(git rev-parse --git-dir 2>/dev/null) || return 0
+	# A linked worktree's --git-dir has no hooks/; the shared one has.
+	git_dir=$(git rev-parse --git-common-dir 2>/dev/null) || return 0
 	repo_hook="$git_dir/hooks/$name"
 	[[ -x $repo_hook ]] || return 0
 

@@ -79,6 +79,16 @@ are git hooks, they run for **every** `git commit` on this machine — Cursor,
 Claude Code, Codex, and ordinary shell use alike — unless the caller passes
 `--no-verify`. They are not Cursor-specific.
 
+`core.hooksPath` replaces a repository's own `.git/hooks`, so each hook here
+(`pre-commit`, `prepare-commit-msg`, `commit-msg`) then runs the repository's
+hook of the same name, from a linked worktree too. The `pre-commit` framework
+refuses to install while `core.hooksPath` is set; install a repository's
+framework hooks with:
+
+```bash
+GIT_CONFIG_GLOBAL=/dev/null pre-commit install
+```
+
 **Claude Code hooks** (`agents/claude/hooks/`) run after the agent edits a
 file. `install.sh` links them into `~/.claude/hooks/` and adds one
 `PostToolUse` entry per hook to `~/.claude/settings.json`, leaving the rest of

@@ -30,7 +30,7 @@ HOOKS_DEST="$HOME/.config/git/hooks"
 MARKER='^# Working Agreements$'
 
 SKILLS=(post-landing prepare-pr pr-strategy commit-grouping verify-before-done taste-review root-cause concise-validation-messages frappe-site-api)
-HOOK_SCRIPTS=(prepare-commit-msg commit-msg)
+HOOK_SCRIPTS=(pre-commit prepare-commit-msg commit-msg)
 CLAUDE_HOOKS="$AGENTS/claude/hooks"
 CLAUDE_HOOK_DEST="$HOME/.claude/hooks/lint-on-edit"
 
@@ -160,7 +160,7 @@ install_git_hooks() {
   fi
 
   # Make sure linked hooks are executable even if the umask dropped the bit.
-  chmod +x "$HOOKS/prepare-commit-msg" "$HOOKS/commit-msg"
+  chmod +x "$HOOKS/pre-commit" "$HOOKS/prepare-commit-msg" "$HOOKS/commit-msg"
 
   current=$(git config --global --get core.hooksPath 2>/dev/null || true)
   if [[ -z $current ]]; then
