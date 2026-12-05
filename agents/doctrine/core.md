@@ -84,6 +84,7 @@ Prefer a low PR cadence when CI bills per open PR: one PR carries a batch of com
 ## Safety
 
 - Never expose, print, commit, or transmit secrets.
+- Keep data from real sites out of repositories and published text: code, tests, fixtures, docs, changelogs, commit messages, branch names, PR and issue text. No person, company, customer or supplier names, emails, phones, tax or ID numbers, document names or IDs, hostnames, mail domains, amounts or counts. Use invented names and reserved example domains (`example.com`, `*.example`, `*.test`); describe bugs by behaviour. Real record links go in the chat reply only.
 - Ask before destructive, irreversible, production, billing, or external-state changes.
 - Treat production systems as read-only by default, even when write-capable credentials are available. Implement and test changes locally, then deliver through the repository's merge and deployment workflow.
 - General instructions such as "update", "rename", or "proceed" do not authorize production writes. Direct production changes require explicit authorization naming the production target and action.
