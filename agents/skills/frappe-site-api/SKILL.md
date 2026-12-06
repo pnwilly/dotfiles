@@ -23,6 +23,7 @@ Source the file in the same command that uses it, send `Authorization: token <ke
 
 - Reads (GET, `get_count`, `get_versions`, `getdoctype`) are inspection and need no approval.
 - Any write on a live site (insert, save, submit, cancel, delete, rename, settings, series counters) needs the user's approval naming the site and the action. Say what will change before doing it.
+- Never approve or reject through the API: workflow actions, budget revisions, or anything a named approver signs off. An API or integration account approves only in an emergency, when the approver is unavailable and has authorized the system administrator; record who authorized it in a comment on the document.
 - Prefer a dry run first: `POST /api/method/run_doc_method` with `docs` set to an unsaved document (`"name": "new-<doctype>-check", "__islocal": 1`) runs a whitelisted controller method and returns the result without saving it.
 - After a write, read the document back and report its state, with a desk link to it.
 
