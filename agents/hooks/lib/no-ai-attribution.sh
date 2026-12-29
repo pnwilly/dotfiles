@@ -3,9 +3,10 @@
 #
 # Sourced by prepare-commit-msg and commit-msg. Not meant to be run directly.
 
-# Trailers injected by assistant tooling. Legitimate human Co-authored-by lines
-# (without these product names) are left alone.
-AI_ATTRIBUTION_TRAILER_ERE='^Co-authored-by:[[:space:]]*.*(Cursor|Claude|Copilot|ChatGPT|OpenAI|Anthropic|Gemini|Cody|Aider|Continue)'
+# Trailers injected by assistant tooling: a co-author named after the product, or
+# Claude's noreply address (Claude, like Cody, is also a human first name).
+# Human co-authors are left alone.
+AI_ATTRIBUTION_TRAILER_ERE='^Co-authored-by:[[:space:]]*((Cursor|Copilot|ChatGPT|OpenAI|Anthropic|Gemini|Aider|Continue)([^[:alnum:]]|$)|.*<(noreply@anthropic\.com|[^>]*@cursor\.com)>)'
 
 # Optional markdown link after the product name: Made with [Cursor](https://cursor.com)
 AI_ATTRIBUTION_BRANDING_ERE='^[[:space:]]*((Made|Generated) with[[:space:]]+\[?(Cursor|Claude|Copilot|ChatGPT|OpenAI|Anthropic|Gemini)\]?(\([^)]*\))?\.?|Made-with:.*|Generated-by:.*)$'
