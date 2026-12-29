@@ -46,8 +46,9 @@ git fetch --prune origin
 
 Repo `AI.md` / `AGENTS.md` wins. Default when the repo does not define a tighter cadence:
 
-- Version numbers track the **last git tag**. Do not bump version in feature PRs.
+- Version numbers track the **last git tag**. Where the repo contract puts the bump in the PR being released, the release decision belongs to prepare-pr, before the merge; here it is only reported.
 - If the user says **release**, **tag**, **ship**, **deploy**, or **tester**, follow the repo's release bookwork.
+- **Deploy only tagged code.** Before a deploy, check that each own app's commit being deployed is a version tag (`git describe --exact-match --tags <commit>`). If it is not, do not deploy: say the bump was missed and propose it, then deploy the tagged commit.
 - If the user only says **landed**, do not ask to tag. Report last tag and commits on the integration branch since that tag, in one line.
 - Suggest a ship only when unreleased work has **accumulated** (a handful of features, end of a working day, or something that will actually be installed or deployed) or the landed change is a production hotfix. Recommend one version for the whole batch, then wait for an explicit yes.
 - A single merged PR is not accumulation. Do not ask.
