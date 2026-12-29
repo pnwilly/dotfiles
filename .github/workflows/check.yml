@@ -58,5 +58,8 @@ jobs:
           printf 'docs: example\n\nCo-authored-by: Claude <noreply@anthropic.com>\n' > "$message"
           agents/hooks/commit-msg "$message"
           if grep -qi 'claude' "$message"; then echo "attribution was not stripped"; exit 1; fi
+          printf 'docs: example\n\nCo-authored-by: Cody Smith <cody@example.com>\nCo-authored-by: Claude Martin <claude@example.com>\n' > "$message"
+          agents/hooks/commit-msg "$message"
+          grep -q 'Cody Smith' "$message" && grep -q 'Claude Martin' "$message" || { echo "a human co-author was stripped"; exit 1; }
           printf 'docs: example\n' > "$message"
           agents/hooks/commit-msg "$message"
