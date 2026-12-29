@@ -81,6 +81,14 @@ Prefer a low PR cadence when CI bills per open PR: one PR carries a batch of com
 - Every commit intended for permanent history must leave the repository in a valid state.
 - When reviewing: findings before summaries, ordered by severity, with precise file and line references. Distinguish confirmed defects from questions, assumptions, and optional improvements.
 
+## Bot reviews
+
+- Treat each finding as a claim. Reproduce it or check the code before changing anything.
+- Fix confirmed defects in the commit they belong to, and keep the version bump last.
+- For a wrong finding, reply with the evidence and leave the code alone.
+- Ask before changing scope, design, permissions, or data.
+- Push all fixes from a round together. Stop after two rounds and report what is left.
+
 ## Safety
 
 - Never expose, print, commit, or transmit secrets.
