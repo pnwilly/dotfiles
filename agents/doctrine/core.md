@@ -98,6 +98,8 @@ Allow inspection of sites, apps, benches, jobs and backup metadata.
 Require explicit approval naming the target and action before any FC
 mutation, deployment, restore, migration, billing change or
 production-data download. Never print credentials.
+Deploy only commits that carry a version tag; if an own app's
+commit has none, stop and propose the bump first.
 
 ## Reporting
 

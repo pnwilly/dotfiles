@@ -59,6 +59,8 @@ git diff --check <integration-branch>...HEAD
 git diff --stat <integration-branch>...HEAD
 ```
 
+Decide the release before the PR is ready, not after it merges. When the PR's work will be deployed or installed, or the repo's release check says a release is due, recommend one version and make `bump: version X` the PR's last commit, as the repo's release bookwork describes. Code that reaches a site always carries a version tag.
+
 Open ready PRs unless the user requested drafts. Verify the published title and body after creation and remove injected attribution. Report uncommitted, unpushed, untested, or deliberately excluded work.
 
 ## Behavioral checks
@@ -67,3 +69,4 @@ Open ready PRs unless the user requested drafts. Verify the published title and 
 - Two concerns add entries to one patch manifest: stage each entry with its own migration; do not combine the concerns.
 - One feature spans backend, frontend, migration, and tests: keep those pieces together when they implement one revertible outcome.
 - A proposed umbrella subject joins outcomes with "and": repeat the inventory and grouping review.
+- The user will deploy this PR once merged: its last commit is the version bump; no separate bump PR after the merge.
